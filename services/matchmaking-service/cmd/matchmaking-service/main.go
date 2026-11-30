@@ -79,6 +79,11 @@ func main() {
 
 	q := queue.New()
 	duration, err := time.ParseDuration(match_interval)
+	if err != nil || duration <= 0 {
+		slog.Error("invalid MATCH_INTERVAL", "value", match_interval, "error", err)
+		os.Exit(1)
+	}
+	slog.Info("match interval", "interval", duration)
 
 	// Run the Run matcher to start wacthing for players to match
 	go q.RunMatcher(ctx, duration, func(m queue.Match) {

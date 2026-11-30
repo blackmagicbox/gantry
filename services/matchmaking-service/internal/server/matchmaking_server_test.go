@@ -91,10 +91,10 @@ func TestGetQueueStatusWithMatchedTickets(t *testing.T) {
 	}
 
 	if resp.Status != matchmakingv1.Status_STATUS_MATCHED {
-		t.Errorf("expect status to be STATUS_WAITING, but got %v instead", resp.Status)
+		t.Errorf("expect status to be STATUS_MATCHED, but got %v instead", resp.Status)
 	}
 
-	if resp.MatchId == "" {
+	if resp.MatchId != m.ID.String() {
 		t.Error("expect matchId NOT to be empty, but got \"\" instead")
 	}
 
@@ -104,10 +104,11 @@ func TestGetQueueStatusWithMatchedTickets(t *testing.T) {
 	}
 
 	if resp2.Status != matchmakingv1.Status_STATUS_MATCHED {
-		t.Errorf("expect status to be STATUS_WAITING, but got %v instead", resp2.Status)
+		t.Errorf("expect status to be STATUS_MATCHED, but got %v instead", resp2.Status)
 	}
 
-	if resp2.MatchId == "" {
+	if resp2.MatchId != m.ID.String() {
 		t.Error("expect matchId NOT to be empty, but got \"\" instead")
 	}
+
 }

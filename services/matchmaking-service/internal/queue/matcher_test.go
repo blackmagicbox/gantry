@@ -91,7 +91,7 @@ func TestMatcherWithMoreThanOneMatch(t *testing.T) {
 	deadline := time.After(350 * time.Millisecond)
 	seen := map[string]bool{}
 
-	for i := 0; i < expected_matches; i++ {
+	for i := range expected_matches {
 		select {
 		case m := <-matches:
 			if m.ID == uuid.Nil {
@@ -121,8 +121,7 @@ func TestMatcherWithConcurrentEnqueue(t *testing.T) {
 
 	q := New()
 
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	ctx := t.Context()
 
 	matches := make(chan Match, number_of_matches)
 
