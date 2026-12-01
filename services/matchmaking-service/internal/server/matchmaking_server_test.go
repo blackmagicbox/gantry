@@ -118,7 +118,16 @@ func TestGetQueueStatusUnknownReturnsTicketNotFound(t *testing.T) {
 
 	_, err := srv.GetQueueStatus(t.Context(), &matchmakingv1.GetQueueStatusRequest{TicketId: "does-not-exit"})
 	if status.Code(err) != codes.NotFound {
-		t.Errorf("expected code NotFoun, got %v instead", err)
+		t.Errorf("expected code NotFound, got %v instead", err)
+	}
+
+}
+func TestGetQueueStatusEmptyTicketIDReturnsInvalidArgument(t *testing.T) {
+	srv := NewMatchmakingServer(queue.New())
+	_, err := srv.GetQueueStatus(t.Context(), &matchmakingv1.GetQueueStatusRequest{TicketId: ""})
+
+	if status.Code(err) != codes.InvalidArgument {
+		t.Errorf("expected code InvalidArgument, got %v instead", err)
 	}
 
 }

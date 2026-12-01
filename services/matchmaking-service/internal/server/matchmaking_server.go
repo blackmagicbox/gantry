@@ -32,9 +32,12 @@ func (ms *MatchmakingServer) JoinQueue(ctx context.Context, req *matchmakingv1.J
 }
 
 func (ms *MatchmakingServer) GetQueueStatus(ctx context.Context, req *matchmakingv1.GetQueueStatusRequest) (*matchmakingv1.GetQueueStatusResponse, error) {
+	if req.TicketId == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "ticket_id is required")
+	}
 	ticket, ok := ms.queue.Get(req.TicketId)
 	if !ok {
-		return nil, status.Errorf(codes.NotFound, "ticket not found")
+		return nil, status.Errorf(codes.NotFound, "ticket_id not found")
 	}
 
 	return &matchmakingv1.GetQueueStatusResponse{Status: ticket.Status, MatchId: ticket.MatchID}, nil
