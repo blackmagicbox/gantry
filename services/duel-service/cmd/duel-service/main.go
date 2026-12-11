@@ -23,23 +23,22 @@ import (
 // and the gRPC API — and keeps them running until an interrupt or SIGTERM
 // triggers a coordinated graceful shutdown of both.
 func main() {
-	// HEALTH_PORT/PORT are required so deployment manifests must set them
-	// explicitly; an empty value (as opposed to unset) falls back to a
-	// sane local default for development.
+	// HEALTH_PORT/PORT fall back to local defaults when unset; a variable
+	// that is set but empty is treated as a configuration error.
 	healthPort, ok := os.LookupEnv("HEALTH_PORT")
 	if !ok {
-		slog.Error("HEALTH_PORT is not set.")
-		os.Exit(1)
-	} else if healthPort == "" {
 		healthPort = "8080"
+	} else if healthPort == "" {
+		slog.Error("HEALTH_PORT is set but empty")
+		os.Exit(1)
 	}
 
 	port, ok := os.LookupEnv("PORT")
 	if !ok {
-		slog.Error("PORT is not set.")
-		os.Exit(1)
-	} else if port == "" {
 		port = "50051"
+	} else if port == "" {
+		slog.Error("PORT is set but empty")
+		os.Exit(1)
 	}
 
 	// ctx is canceled on SIGINT/SIGTERM, which is what unblocks the
