@@ -22,18 +22,18 @@ import (
 func main() {
 	healthPort, ok := os.LookupEnv("HEALTH_PORT")
 	if !ok {
+		healthPort = "8080"
+	} else if healthPort == "" {
 		slog.Error("HEALTH_PORT is not set")
 		os.Exit(1)
-	} else if healthPort == "" {
-		healthPort = "8080"
 	}
 
 	port, ok := os.LookupEnv("PORT")
 	if !ok {
+		port = "50051"
+	} else if port == "" {
 		slog.Error("PORT is not set")
 		os.Exit(1)
-	} else if port == "" {
-		port = "50051"
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -71,10 +71,10 @@ func main() {
 
 	match_interval, ok := os.LookupEnv("MATCH_INTERVAL")
 	if !ok {
+		match_interval = "200ms"
+	} else if match_interval == "" {
 		slog.Error("MATCH_INTERVAL is not set")
 		os.Exit(1)
-	} else if match_interval == "" {
-		match_interval = "200ms"
 	}
 
 	q := queue.New()
